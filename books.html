@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Book Collection — Four Leaf Clover Media</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand"><div class="logo">FLC</div><div><div style="font-weight:700">Four Leaf Clover Media</div><div style="font-size:12px;color:var(--muted)">Educate • Empower • Engage</div></div></div>
+      <nav><button class="menu-toggle" aria-label="menu" onclick="toggleNav()">☰</button>
+        <div class="nav-links">
+          <a href="index.html">Home</a>
+          <a href="about.html">About</a>
+          <a href="services.html">Services</a>
+          <a href="books.html">Book Collection</a>
+          <a href="contact.html">Contact</a>
+          <a class="cta" href="contact.html">Let's Talk</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="page-hero">
+      <div>
+        <h1>Book Collection</h1>
+        <p class="lead">Educational guides authored by doctors and experts — available in print and PDF.</p>
+      </div>
+    </section>
+
+    <section style="margin-top:18px" class="books">
+      <div class="book card" onclick="openModal('#book1')">
+        <img src="https://images.unsplash.com/photo-1518933165971-611dbc9c412d?q=80&w=800&auto=format&fit=crop" alt="book">
+        <h5>Clinical Guide to Diabetes</h5>
+        <div class="lead" style="font-size:13px">Practical tips & clinic-ready content</div>
+      </div>
+
+      <div class="book card" onclick="openModal('#book2')">
+        <img src="https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?q=80&w=800&auto=format&fit=crop" alt="book">
+        <h5>Practice Management Handbook</h5>
+        <div class="lead" style="font-size:13px">Clinic setup, finance & growth</div>
+      </div>
+
+      <div class="book card" onclick="openModal('#book3')">
+        <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=800&auto=format&fit=crop" alt="book">
+        <h5>Patient Consent & Ethics</h5>
+        <div class="lead" style="font-size:13px">Templates & case studies</div>
+      </div>
+    </section>
+
+    <!-- Book modals -->
+    <div id="book1" class="modal" onclick="closeModal(event)"><div class="panel"><h3>Clinical Guide to Diabetes</h3><p class="lead">Author: Dr X — 120 pages. Includes patient-facing handouts and clinic protocols.</p><p style="text-align:right"><a class="cta" href="#">Buy / Download</a></p></div></div>
+    <div id="book2" class="modal" onclick="closeModal(event)"><div class="panel"><h3>Practice Management Handbook</h3><p class="lead">Author: Dr Y — Financial checklists and staff templates.</p><p style="text-align:right"><a class="cta" href="#">Buy / Download</a></p></div></div>
+    <div id="book3" class="modal" onclick="closeModal(event)"><div class="panel"><h3>Patient Consent & Ethics</h3><p class="lead">Author: Dr Z — Templates suitable for broadcast and clinical use.</p><p style="text-align:right"><a class="cta" href="#">Buy / Download</a></p></div></div>
+
+    <footer>
+      <div class="footer-row">
+        <div>© Four Leaf Clover Media Solutions</div>
+        <div style="color:var(--muted)">Follow us: Instagram · YouTube · LinkedIn</div>
+      </div>
+    </footer>
+  </main>
+
+  <script src="scripts.js"></script>
+</body>
+</html>

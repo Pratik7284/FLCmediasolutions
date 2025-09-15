@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Contact — Four Leaf Clover Media</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand"><div class="logo">FLC</div><div><div style="font-weight:700">Four Leaf Clover Media</div><div style="font-size:12px;color:var(--muted)">Educate • Empower • Engage</div></div></div>
+      <nav><button class="menu-toggle" aria-label="menu" onclick="toggleNav()">☰</button>
+        <div class="nav-links">
+          <a href="index.html">Home</a>
+          <a href="about.html">About</a>
+          <a href="services.html">Services</a>
+          <a href="books.html">Book Collection</a>
+          <a href="contact.html">Contact</a>
+          <a class="cta" href="contact.html">Let's Talk</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="page-hero">
+      <div>
+        <h1>Contact Us</h1>
+        <p class="lead">Ready to start a campaign? Fill the form and we’ll get back within 48 hours.</p>
+      </div>
+    </section>
+
+    <section style="margin-top:18px;display:grid;grid-template-columns:1fr 360px;gap:18px;align-items:start">
+      <form id="contactForm" onsubmit="submitForm(event)" class="card">
+        <label style="display:block;margin-bottom:8px">Name<input required name="name" type="text" style="width:100%;padding:10px;margin-top:6px;border-radius:8px;border:1px solid #e6eef2"></label>
+        <label style="display:block;margin-bottom:8px">Email<input required name="email" type="email" style="width:100%;padding:10px;margin-top:6px;border-radius:8px;border:1px solid #e6eef2"></label>
+        <label style="display:block;margin-bottom:8px">Company<input name="company" type="text" style="width:100%;padding:10px;margin-top:6px;border-radius:8px;border:1px solid #e6eef2"></label>
+        <label style="display:block;margin-bottom:8px">Message<textarea required name="message" rows="6" style="width:100%;padding:10px;margin-top:6px;border-radius:8px;border:1px solid #e6eef2"></textarea></label>
+        <div style="display:flex;gap:10px"><button class="cta" type="submit">Send</button><button type="button" style="padding:10px;border-radius:10px;border:1px solid rgba(15,23,42,0.06)" onclick="alert('Phone: 9820432504')">Call</button></div>
+      </form>
+
+      <aside class="card">
+        <h4>Office</h4>
+        <p class="lead" style="font-size:14px">Four Leaf Clover Media Solutions<br/>Email: anusha@flcmediasolutions.com<br/>Phone: 9820432504</p>
+
+        <h4 style="margin-top:12px">Quick links</h4>
+        <ul style="color:var(--muted)"><li><a href="books.html">Book Collection</a></li><li><a href="services.html">Services</a></li></ul>
+      </aside>
+    </section>
+
+    <footer>
+      <div class="footer-row">
+        <div>© Four Leaf Clover Media Solutions</div>
+        <div style="color:var(--muted)">Follow us: Instagram · YouTube · LinkedIn</div>
+      </div>
+    </footer>
+  </main>
+
+  <script src="scripts.js"></script>
+</body>
+</html>

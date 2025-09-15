@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Four Leaf Clover Media Solutions</title>
+  <meta name="description" content="Educate • Empower • Engage — Four Leaf Clover Media Solutions. Patient education campaigns, video production, publishing, TV, radio, social media and more." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --green:#0f766e; --accent:#06b6d4; --muted:#6b7280; --bg:#f8fafc; --glass: rgba(255,255,255,0.6);
+      --max-w:1200px;
+    }
+    *{box-sizing:border-box}
+    body{font-family:Inter,system-ui,Segoe UI,Arial;color:#0f172a;margin:0;background:linear-gradient(180deg,#fbfeff 0%,#f8fafc 100%);-webkit-font-smoothing:antialiased}
+    a{color:inherit;text-decoration:none}
+    .container{max-width:var(--max-w);margin:0 auto;padding:24px}
+
+    /* Header */
+    header{backdrop-filter:blur(6px);position:sticky;top:0;z-index:60;background:rgba(255,255,255,0.6);border-bottom:1px solid rgba(15,23,42,0.04)}
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{width:46px;height:46px;border-radius:10px;background:linear-gradient(135deg,var(--green),var(--accent));display:flex;align-items:center;justify-content:center;color:white;font-weight:800}
+    .nav-links{display:flex;gap:18px;align-items:center}
+    .cta{padding:10px 16px;border-radius:10px;background:var(--green);color:white;font-weight:600}
+    .menu-toggle{display:none}
+
+    /* Hero */
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:36px;align-items:center;padding:40px 0}
+    .hero h1{font-size:36px;line-height:1.03;margin:0}
+    .lead{color:var(--muted);margin-top:12px}
+    .cta-row{margin-top:18px;display:flex;gap:12px}
+    .card{background:white;border-radius:14px;padding:18px;box-shadow:0 6px 20px rgba(2,6,23,0.06)}
+
+    /* Services grid */
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:24px}
+    .service{padding:18px;border-radius:12px}
+    .service h4{margin:8px 0 6px}
+    .pill{display:inline-block;padding:6px 10px;border-radius:999px;background:rgba(6,182,212,0.12);color:var(--accent);font-weight:600;font-size:13px}
+
+    /* Portfolio */
+    .portfolio-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+    .project{position:relative;border-radius:10px;overflow:hidden}
+    .project img{width:100%;height:220px;object-fit:cover;display:block;transition:transform .5s}
+    .project:hover img{transform:scale(1.06)}
+    .project .meta{position:absolute;left:12px;bottom:12px;background:linear-gradient(90deg,rgba(15,23,42,0.9),rgba(15,23,42,0.6));color:white;padding:8px 12px;border-radius:8px;font-weight:600}
+
+    /* Book collection */
+    .books{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+    .book{background:white;border-radius:10px;padding:12px;text-align:center}
+    .book img{height:200px;object-fit:cover;border-radius:8px;width:100%}
+    .book h5{margin:8px 0 4px}
+
+    /* Footer */
+    footer{margin-top:40px;padding:28px 0;color:var(--muted)}
+
+    /* Responsive */
+    @media (max-width:900px){
+      .hero{grid-template-columns:1fr}
+      .menu-toggle{display:block}
+      .nav-links{display:none}
+    }
+
+    /* Simple animations */
+    [data-fade]{opacity:0;transform:translateY(12px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.9,.3,1)}
+    [data-fade].in{opacity:1;transform:none}
+
+    /* Modal */
+    .modal{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(2,6,23,0.5);z-index:120;opacity:0;pointer-events:none;transition:opacity .2s}
+    .modal.open{opacity:1;pointer-events:auto}
+    .modal .panel{background:white;border-radius:10px;max-width:900px;width:92%;padding:18px}
+
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <div class="logo">FLC</div>
+        <div>
+          <div style="font-weight:700">Four Leaf Clover Media</div>
+          <div style="font-size:12px;color:var(--muted)">Educate • Empower • Engage</div>
+        </div>
+      </div>
+
+      <nav>
+        <button class="menu-toggle" aria-label="menu" onclick="toggleNav()">☰</button>
+        <div class="nav-links">
+          <a href="#home">Home</a>
+          <a href="#services">Services</a>
+          <a href="#portfolio">Portfolio</a>
+          <a href="#books">Book Collection</a>
+          <a href="#contact">Contact</a>
+          <a class="cta" href="#contact">Let's Talk</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="home" class="hero">
+      <div data-fade>
+        <h1>Patient education & healthcare communication that converts.</h1>
+        <p class="lead">End-to-end campaigns across TV, print, radio, cinema & web. Video shoots across 100+ cities, multilingual delivery and AI-accelerated production.</p>
+        <div class="cta-row">
+          <a class="cta" href="#contact">Start a Campaign</a>
+          <a style="padding:10px 16px;border-radius:10px;border:1px solid rgba(15,23,42,0.06);font-weight:600" href="#portfolio">View Work</a>
+        </div>
+
+        <div class="grid" style="margin-top:26px">
+          <div class="card service" style="border-left:4px solid var(--green)">
+            <div class="pill">Video Production</div>
+            <h4>Full production to post</h4>
+            <p class="lead" style="font-size:14px">Live action, 3D, whiteboard, medico-legal explainers and multilingual outputs ready for broadcast.</p>
+          </div>
+          <div class="card service">
+            <div class="pill">Publishing</div>
+            <h4>Doctor authored columns & guides</h4>
+            <p class="lead" style="font-size:14px">Print and digital publishing across regional & national outlets.</p>
+          </div>
+          <div class="card service">
+            <div class="pill">Integrated Campaigns</div>
+            <h4>TV • Radio • Web • On-ground</h4>
+            <p class="lead" style="font-size:14px">Multi touch point campaigns that build trust and measurable reach.</p>
+          </div>
+        </div>
+      </div>
+
+      <aside data-fade>
+        <div class="card">
+          <h3 style="margin:0 0 8px">Featured Case Study</h3>
+          <p class="lead" style="font-size:14px">Engaged 850 doctors across India with a 12-month communication plan — videos, local activation and TV features.</p>
+          <div style="margin-top:12px;display:flex;gap:8px">
+            <a class="cta" href="#portfolio">See Case Study</a>
+            <button style="padding:10px;border-radius:10px;border:1px solid rgba(15,23,42,0.06)" onclick="openModal('#videoModal')">Watch Clip</button>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <section id="services" style="margin-top:28px">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+        <h2>Our Services</h2>
+        <p class="lead" style="margin:0">Scripting → Shoot → Post → Distribution — Everything handled in-house.</p>
+      </div>
+
+      <div class="grid" style="margin-top:18px">
+        <div class="card service">
+          <h4>TV Campaigns & Broadcast</h4>
+          <p class="lead" style="font-size:14px">Prime-time features, short health bytes and panel discussions tailored for regional audiences.</p>
+        </div>
+        <div class="card service">
+          <h4>Social Media & Digital</h4>
+          <p class="lead" style="font-size:14px">Creative reels, targeted radius ads, and a content library for distribution.</p>
+        </div>
+        <div class="card service">
+          <h4>On-ground Activations</h4>
+          <p class="lead" style="font-size:14px">Walkathons, CPR training, record attempts, and community engagement programs.</p>
+        </div>
+        <div class="card service">
+          <h4>Podcast Production</h4>
+          <p class="lead" style="font-size:14px">Doctor interviews, multilingual episodes and distribution across major podcast platforms.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="portfolio" style="margin-top:34px">
+      <h2>Portfolio</h2>
+      <p class="lead">Selected projects and broadcast-ready outputs.</p>
+      <div class="portfolio-grid" style="margin-top:12px">
+        <div class="project" onclick="openModal('#project1')">
+          <img src="https://images.unsplash.com/photo-1586773860413-0a3b5c40d6c0?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=1" alt="Doctor interview">
+          <div class="meta">Doctor Interview Series</div>
+        </div>
+        <div class="project" onclick="openModal('#project2')">
+          <img src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=2" alt="TV spot">
+          <div class="meta">TV Health Bytes</div>
+        </div>
+        <div class="project" onclick="openModal('#project3')">
+          <img src="https://images.unsplash.com/photo-1506851097208-4f4f1f6a1f4f?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=3" alt="On-ground activation">
+          <div class="meta">On-ground Activation</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="books" style="margin-top:34px">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+        <h2>Book Collection</h2>
+        <p class="lead" style="margin:0">Publishing and educational guides authored by doctors and experts.</p>
+      </div>
+
+      <div class="books" style="margin-top:12px">
+        <!-- Sample book items -->
+        <div class="book card" onclick="openBook('Clinical Guide to Diabetes','An actionable guide on diabetes management for clinicians and patients.', 'https://images.unsplash.com/photo-1518933165971-611dbc9c412d?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=4')">
+          <img src="https://images.unsplash.com/photo-1518933165971-611dbc9c412d?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=4" alt="book">
+          <h5>Clinical Guide to Diabetes</h5>
+          <div style="color:var(--muted);font-size:13px">Practical tips • Patient consent • Clinic management</div>
+        </div>
+
+        <div class="book card" onclick="openBook('Practice Management Handbook','How to run a modern clinic: finance, staff, legal & growth', 'https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=5')">
+          <img src="https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=5" alt="book">
+          <h5>Practice Management Handbook</h5>
+          <div style="color:var(--muted);font-size:13px">Clinic setup • Tax • Growth strategy</div>
+        </div>
+
+        <div class="book card" onclick="openBook('Patient Consent & Ethics','Medico-legal films and best practices for consent', 'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=6')">
+          <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=6" alt="book">
+          <h5>Patient Consent & Ethics</h5>
+          <div style="color:var(--muted);font-size:13px">Legal compliance • Consent templates • Case studies</div>
+        </div>
+      </div>
+
+    </section>
+
+    <section id="contact" style="margin-top:34px">
+      <div style="display:grid;grid-template-columns:1fr 360px;gap:18px;align-items:start">
+        <div>
+          <h2>Let's build something that matters</h2>
+          <p class="lead">Email: anusha@flcmediasolutions.com · Tel: 9820432504</p>
+
+          <form id="contactForm" onsubmit="submitForm(event)" class="card" style="margin-top:12px">
+            <label style="display:block;margin-bottom:8px">Name<input required name="name" type="text" style="width:100%;padding:10px;margin-top:6px;border-radius:8px;border:1px solid #e6eef2"></label>
+            <label style="display:block;margin-bottom:8px">Email<input required name="email" type="email" style="width:100%;padding:10px;margin-top:6px;border-radius:8px;border:1px solid #e6eef2"></label>
+            <label style="display:block;margin-bottom:8px">Message<textarea required name="message" rows="4" style="width:100%;padding:10px;margin-top:6px;border-radius:8px;border:1px solid #e6eef2"></textarea></label>
+            <div style="display:flex;gap:10px"><button class="cta" type="submit">Send</button><button type="button" style="padding:10px;border-radius:10px;border:1px solid rgba(15,23,42,0.06)" onclick="reserveCall()">Request Call</button></div>
+          </form>
+        </div>
+
+        <aside class="card">
+          <h4>Why choose FLC?</h4>
+          <ul style="margin:8px 0 0 16px;color:var(--muted)">
+            <li>Multilingual shoots & 100+ city coverage</li>
+            <li>In-house script to delivery workflows</li>
+            <li>Compliance & medico-legal expertise</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <footer>
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
+        <div>© <strong>Four Leaf Clover Media Solutions</strong> — Educate • Empower • Engage</div>
+        <div style="color:var(--muted)">Follow us: Instagram · YouTube · LinkedIn</div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Modal templates -->
+  <div id="videoModal" class="modal" onclick="closeModal(event)">
+    <div class="panel">
+      <h3>Featured clip</h3>
+      <p class="lead">Sample broadcast clip (placeholder).</p>
+      <div style="position:relative;padding-top:56.25%"><iframe style="position:absolute;inset:0;width:100%;height:100%" src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="video" frameborder="0" allowfullscreen></iframe></div>
+      <div style="text-align:right;margin-top:10px"><button onclick="closeModal()" class="cta">Close</button></div>
+    </div>
+  </div>
+
+  <div id="project1" class="modal" onclick="closeModal(event)">
+    <div class="panel">
+      <h3>Doctor Interview Series</h3>
+      <p class="lead">Overview: Interview format, multilingual subtitles, broadcast-ready edits.</p>
+      <div style="display:flex;gap:12px;margin-top:12px;flex-wrap:wrap">
+        <img style="height:150px;border-radius:8px" src="https://images.unsplash.com/photo-1586773860413-0a3b5c40d6c0?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=1" alt="">
+        <img style="height:150px;border-radius:8px" src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=2" alt="">
+      </div>
+      <div style="text-align:right;margin-top:10px"><button onclick="closeModal()" class="cta">Close</button></div>
+    </div>
+  </div>
+
+  <div id="project2" class="modal" onclick="closeModal(event)">
+    <div class="panel">
+      <h3>TV Health Bytes</h3>
+      <p class="lead">Short-form spots for regional & national channels.</p>
+      <div style="text-align:right;margin-top:10px"><button onclick="closeModal()" class="cta">Close</button></div>
+    </div>
+  </div>
+
+  <div id="project3" class="modal" onclick="closeModal(event)">
+    <div class="panel">
+      <h3>On-ground Activation</h3>
+      <p class="lead">Walkathons, CPR training and community events with branded AV and QR integration.</p>
+      <div style="text-align:right;margin-top:10px"><button onclick="closeModal()" class="cta">Close</button></div>
+    </div>
+  </div>
+
+  <div id="bookModal" class="modal" onclick="closeModal(event)">
+    <div class="panel" id="bookPanel"></div>
+  </div>
+
+  <script>
+    // small utility: reveal on scroll
+    const fadeEls = document.querySelectorAll('[data-fade]');
+    const obs = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('in') })
+    },{threshold:0.12});
+    fadeEls.forEach(el=>obs.observe(el));
+
+    function toggleNav(){
+      const links = document.querySelector('.nav-links');
+      if(getComputedStyle(links).display === 'none') links.style.display='flex'; else links.style.display='none';
+    }
+
+    function openModal(selector){
+      const el = document.querySelector(selector);
+      if(!el) return;
+      el.classList.add('open');
+    }
+    function closeModal(e){
+      if(!e || e.target.classList.contains('modal')){
+        document.querySelectorAll('.modal.open').forEach(m=>m.classList.remove('open'));
+      }
+    }
+
+    function openBook(title,desc,img){
+      const panel = document.getElementById('bookPanel');
+      panel.innerHTML = `<div style=\"display:flex;gap:18px;flex-wrap:wrap\"><div style=\"flex:1 1 260px\"><img src=\"${img}\" style=\"width:100%;border-radius:8px;max-height:380px;object-fit:cover\"/></div><div style=\"flex:1 1 260px\"><h3>${title}</h3><p style=\"color:var(--muted)\">${desc}</p><p style=\"margin-top:8px\"><a class=\"cta\" href=\"#\">Buy / Download</a></p></div></div>`;
+      document.getElementById('bookModal').classList.add('open');
+    }
+
+    function submitForm(e){
+      e.preventDefault();
+      alert('Thanks! Your message has been received — we will get back to you.');
+      e.target.reset();
+    }
+    function reserveCall(){
+      alert('Thanks — we will request a call and reach out to schedule.');
+    }
+  </script>
+</body>
+</html>
